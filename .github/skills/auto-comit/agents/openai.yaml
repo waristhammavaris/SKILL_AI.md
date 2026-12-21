@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto_comit_"
+  short_description: "Commit selected files to GitHub and verify the result"
+  default_prompt: "Use $auto-comit with GitHub to commit the selected files and verify the published bytes."
