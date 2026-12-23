@@ -1,0 +1,45 @@
+name: Validate published Binary Sphere records
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/validate-binary-sphere-records.yml'
+      - 'records/2026/12/22/2026-12-22T22-17-07Z_binary-sphere_334455_0000_1809.*'
+      - 'records/2026/12/22/2026-12-22T23-55-14Z_autoengine_execution_evidence_summary.md'
+      - 'records/2026/12/23/2026-12-23T00-11-58Z_autoengine_master_evidence_summary.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read repository
+        uses: actions/checkout@v7
+      - name: Validate published Markdown and PNG
+        shell: bash
+        run: |
+          set -euo pipefail
+          image='records/2026/12/22/2026-12-22T22-17-07Z_binary-sphere_334455_0000_1809.png'
+          image_record='records/2026/12/22/2026-12-22T22-17-07Z_binary-sphere_334455_0000_1809.md'
+          execution_record='records/2026/12/22/2026-12-22T23-55-14Z_autoengine_execution_evidence_summary.md'
+          master_record='records/2026/12/23/2026-12-23T00-11-58Z_autoengine_master_evidence_summary.md'
+          for doc in "$image_record" "$execution_record" "$master_record"; do
+            test -s "$doc"
+            for heading in '## English (UK)' '## 中文' '## Русский' '## Français' '## Deutsch'; do
+              grep -Fxq "$heading" "$doc"
+            done
+            printf 'PASS: nonempty five-language record: %s\n' "$doc"
+          done
+          test -s "$image"
+          test "$(wc -c < "$image" | tr -d '[:space:]')" = '588829'
+          printf '%s  %s\n' 'f41ccd824a2aeaf6e0ee78543310300b039861f37d1fc133350c0f4a9264e40e' "$image" | sha256sum --check
+          grep -Fq "$(basename "$image")" "$image_record"
+          grep -Fq "$(basename "$image_record")" "$execution_record"
+          grep -Fq "$(basename "$execution_record")" "$master_record"
+          printf '%s\n' 'PASS: expected image bytes and record cross-references.'
+          printf '%s\n' 'Scope: documentation and PNG only. No AutoEngine or uploaded executable scripts were run.'
