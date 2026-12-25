@@ -13,7 +13,7 @@ The 760 × 760 PNG previously published in this repository (588,829 bytes) was c
 
 At the pre-publication check, branch `main` contained the PNG and no GIF file. The user approved publication of this evidence record first; the original GIF itself has not yet been uploaded. Preserve the existing PNG and original GIF. Future publication requires the actual GIF bytes and verification of the published file.
 
-PNG record: [Binary Sphere PNG](../../22/2026-12-22T22-17-07Z_binary-sphere_334455_0000_1809.png)
+PNG record: [Binary Sphere PNG](../22/2026-12-22T22-17-07Z_binary-sphere_334455_0000_1809.png)
 
 ## 中文
 
